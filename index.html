@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -10,16 +11,22 @@
 <meta name="description" content="Personal academic website of Mesut Akkaş, Physics student at METU.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 
+/* ────────── COLOR PALETTE ────────── */
+
 :root {
-    --background: #f9f8f4;
-    --primary: #263448;
-    --text: #555e68;
-    --accent: #8c7b60;
-    --border: #dedbd3;
+    --background: #f4eedf;
+    --surface: #efe7d6;
+    --primary: #3b342c;
+    --text: #6a6258;
+    --accent: #8b7b65;
+    --border: #d8cfbf;
+    --button: #5a4f43;
 }
 
 * {
@@ -35,27 +42,37 @@ body {
     background: var(--background);
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: #ded1b7;
+    color: var(--primary);
 }
 
 .container {
-    max-width: 1050px;
+    max-width: 1080px;
     margin: auto;
-    padding: 0 30px;
+    padding: 0 35px;
 }
+
+/* ────────── NAVIGATION ────────── */
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 0;
+    padding: 24px 0;
     border-bottom: 1px solid var(--border);
 }
 
 .logo {
     font-family: 'Playfair Display', serif;
-    font-size: 27px;
+    font-size: 29px;
     color: var(--primary);
+    letter-spacing: -1px;
 }
 
 nav ul {
@@ -68,6 +85,7 @@ nav ul {
 a {
     color: var(--primary);
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 nav a {
@@ -78,21 +96,7 @@ nav a:hover {
     color: var(--accent);
 }
 
-.hero {
-    min-height: 480px;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    align-items: center;
-    gap: 60px;
-    padding: 65px 0;
-}
-
-.eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 12px;
-    color: var(--accent);
-}
+/* ────────── TYPOGRAPHY ────────── */
 
 h1, h2, h3 {
     font-family: 'Playfair Display', Georgia, serif;
@@ -101,34 +105,78 @@ h1, h2, h3 {
 }
 
 h1 {
-    font-size: clamp(48px, 8vw, 85px);
-    line-height: 1.1;
-    margin: 20px 0;
+    font-size: clamp(55px, 8vw, 90px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin: 22px 0;
+}
+
+h2 {
+    font-size: 34px;
+    letter-spacing: -0.6px;
+    margin: 0 0 25px;
+}
+
+h3 {
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+/* ────────── HERO SECTION ────────── */
+
+.hero {
+    min-height: 510px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 70px;
+    padding: 75px 0;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
 }
 
 .subtitle {
-    font-size: 20px;
+    font-size: 21px;
     color: var(--primary);
+    margin-bottom: 14px;
+}
+
+.hero-description {
+    max-width: 440px;
+    font-size: 16px;
 }
 
 .button {
     display: inline-block;
-    margin-top: 20px;
-    padding: 12px 24px;
-    background: var(--primary);
-    color: white;
+    margin-top: 24px;
+    padding: 12px 25px;
+    background: var(--button);
+    color: #fffdf8;
     font-size: 14px;
-    transition: 0.25s;
+    border-radius: 3px;
+    transition: background 0.25s, transform 0.25s;
 }
 
 .button:hover {
-    background: var(--accent);
+    background: #7a6a57;
+    transform: translateY(-2px);
 }
 
 .hero-art {
-    background: #eeebe3;
+    background: #ebe2cf;
     border: 1px solid var(--border);
-    padding: 25px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(65, 50, 30, 0.04);
 }
 
 .hero-art svg {
@@ -136,31 +184,54 @@ h1 {
     display: block;
 }
 
+.art-caption {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ────────── SECTIONS ────────── */
+
 section {
     border-top: 1px solid var(--border);
-    padding: 45px 0;
+    padding: 50px 0;
+    scroll-margin-top: 25px;
 }
 
-h2 {
-    font-size: 34px;
-    margin-top: 0;
+.section-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 10px;
 }
 
-h3 {
-    font-size: 23px;
-    margin-bottom: 5px;
+.about-text {
+    max-width: 760px;
 }
 
 .experience {
     display: flex;
     justify-content: space-between;
-    gap: 25px;
+    align-items: flex-start;
+    gap: 30px;
 }
 
 .date {
     color: var(--accent);
     font-size: 14px;
+    white-space: nowrap;
+    margin-top: 5px;
 }
+
+.role {
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* ────────── PROJECT CARDS ────────── */
 
 .projects {
     display: grid;
@@ -169,45 +240,97 @@ h3 {
 }
 
 .project {
-    padding: 24px;
+    background: var(--surface);
+    padding: 27px;
     border: 1px solid var(--border);
-    transition: 0.25s;
+    border-radius: 3px;
+    box-shadow: 0 3px 12px rgba(65, 50, 30, 0.025);
+    transition: 0.25s ease;
 }
 
 .project:hover {
     transform: translateY(-4px);
-    background: #f0ede5;
+    background: #e9dfcb;
+    box-shadow: 0 8px 20px rgba(65, 50, 30, 0.06);
+}
+
+.project-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 18px;
 }
 
 .project h3 {
-    margin-top: 0;
+    font-size: 23px;
 }
 
-footer {
-    padding: 25px 0;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
+.project p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* ────────── CONTACT ────────── */
+
+.contact-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.contact-links a {
+    font-size: 14px;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 4px;
+}
+
+.contact-links a:hover {
     color: var(--accent);
 }
 
+/* ────────── FOOTER ────────── */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--accent);
+}
+
+/* ────────── MOBILE ────────── */
+
 @media (max-width: 700px) {
+
+    .container {
+        padding: 0 22px;
+    }
 
     nav {
         flex-wrap: wrap;
     }
 
     nav ul {
-        gap: 15px;
+        gap: 18px;
         flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 13px;
     }
 
     .hero {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 35px;
+        padding: 50px 0;
     }
 
     .hero-art {
-        max-width: 300px;
+        max-width: 320px;
     }
 
     .projects {
@@ -218,16 +341,38 @@ footer {
         flex-direction: column;
         gap: 0;
     }
+
+    section {
+        padding: 38px 0;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
 }
 
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
+<!-- NAVIGATION -->
+
 <nav>
+
     <a class="logo" href="#">MA.</a>
 
     <ul>
@@ -237,39 +382,46 @@ footer {
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
+
 </nav>
+
+<!-- HERO -->
 
 <header class="hero">
 
     <div>
+
         <div class="eyebrow">
             Physics · Optics · Research
         </div>
 
-        <h1>Mesut<br>Akkaş.</h1>
+        <h1>Mesut<br>Akkaş</h1>
 
         <p class="subtitle">
             Physics Student at METU
         </p>
 
-        <p>
+        <p class="hero-description">
             Exploring light, optical systems,
             and the fundamental principles of nature.
         </p>
 
         <a href="#research" class="button">
-            Explore my work
+            Explore my work ↗
         </a>
+
     </div>
 
     <div class="hero-art">
 
         <svg viewBox="0 0 300 300"
-             xmlns="http://www.w3.org/2000/svg">
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Geometric scientific illustration">
 
             <g fill="none"
-               stroke="#758392"
-               stroke-width="0.9">
+               stroke="#978873"
+               stroke-width="0.85">
 
                 <ellipse cx="150" cy="150" rx="125" ry="48"/>
                 <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(15 150 150)"/>
@@ -286,20 +438,28 @@ footer {
 
             </g>
 
-            <circle cx="150" cy="150" r="5"
-                    fill="#263448"/>
+            <circle cx="150" cy="150" r="4"
+                    fill="#5a4f43"/>
 
         </svg>
+
+        <div class="art-caption">
+            Physics & Optical Science
+        </div>
 
     </div>
 
 </header>
 
+<!-- ABOUT -->
+
 <section id="about">
+
+    <div class="section-number">01 / ABOUT</div>
 
     <h2>About me</h2>
 
-    <p>
+    <p class="about-text">
         I am a physics student at Middle East Technical
         University (METU), with interests in optics,
         optical system design, and scientific research.
@@ -307,28 +467,39 @@ footer {
 
 </section>
 
+<!-- EDUCATION -->
+
 <section id="education">
+
+    <div class="section-number">02 / EDUCATION</div>
 
     <h2>Education</h2>
 
     <div class="experience">
+
         <div>
             <h3>Middle East Technical University</h3>
             <p>B.Sc. in Physics</p>
         </div>
 
         <p class="date">Ongoing</p>
+
     </div>
 
 </section>
 
+<!-- RESEARCH -->
+
 <section id="research">
+
+    <div class="section-number">03 / EXPERIENCE</div>
 
     <h2>Research & Experience</h2>
 
     <div class="experience">
 
         <div>
+
             <h3>GÜNAM</h3>
 
             <p>
@@ -336,12 +507,13 @@ footer {
                 and Applications
             </p>
 
-            <strong>Student Researcher</strong>
+            <p class="role">Student Researcher</p>
 
             <p>
                 Participated in research activities
                 focused on metallization.
             </p>
+
         </div>
 
         <p class="date">Nov 2025 — Mar 2026</p>
@@ -350,41 +522,64 @@ footer {
 
 </section>
 
+<!-- PROJECTS AND SKILLS -->
+
 <section id="projects">
+
+    <div class="section-number">04 / INTERESTS</div>
 
     <h2>Research Interests & Skills</h2>
 
     <div class="projects">
 
         <div class="project">
+
+            <div class="project-number">01</div>
+
             <h3>Optical Design</h3>
+
             <p>
                 Optical systems and simulation
                 using Zemax OpticStudio.
             </p>
+
         </div>
 
         <div class="project">
+
+            <div class="project-number">02</div>
+
             <h3>Python</h3>
+
             <p>
                 Scientific programming,
                 numerical methods and visualization.
             </p>
+
         </div>
 
         <div class="project">
+
+            <div class="project-number">03</div>
+
             <h3>Physics</h3>
+
             <p>
                 Fundamental physics and
                 scientific research.
             </p>
+
         </div>
 
     </div>
 
 </section>
 
+<!-- CONTACT -->
+
 <section id="contact">
+
+    <div class="section-number">05 / CONTACT</div>
 
     <h2>Get in touch</h2>
 
@@ -393,15 +588,26 @@ footer {
         academic opportunities and internships.
     </p>
 
-    <a href="https://github.com/mesutakkas"
-       target="_blank" rel="noopener noreferrer">
-        GitHub ↗
-    </a>
+    <div class="contact-links">
+
+        <a href="https://github.com/mesutakkas"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub ↗
+        </a>
+
+    </div>
 
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-    © 2026 Mesut Akkaş
+
+    <span>© 2026 Mesut Akkaş</span>
+
+    <span>Physics · Curiosity · Research</span>
+
 </footer>
 
 </div>
