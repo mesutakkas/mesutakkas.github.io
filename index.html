@@ -2,28 +2,409 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mesut Akkas | Personal Website</title>
-    <style>
-        body {
-            background: #101114;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 100px 20px;
-        }
-        h1 {
-            font-size: 48px;
-        }
-        p {
-            color: #a0a0a0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mesut Akkaş | Physics & Research</title>
+
+<meta name="description" content="Personal academic website of Mesut Akkaş, Physics student at METU.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --background: #f9f8f4;
+    --primary: #263448;
+    --text: #555e68;
+    --accent: #8c7b60;
+    --border: #dedbd3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 0 30px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: var(--primary);
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    padding: 0;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+nav a {
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    min-height: 480px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 65px 0;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 85px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.button:hover {
+    background: var(--accent);
+}
+
+.hero-art {
+    background: #eeebe3;
+    border: 1px solid var(--border);
+    padding: 25px;
+}
+
+.hero-art svg {
+    width: 100%;
+    display: block;
+}
+
+section {
+    border-top: 1px solid var(--border);
+    padding: 45px 0;
+}
+
+h2 {
+    font-size: 34px;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.experience {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.date {
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project {
+    padding: 24px;
+    border: 1px solid var(--border);
+    transition: 0.25s;
+}
+
+.project:hover {
+    transform: translateY(-4px);
+    background: #f0ede5;
+}
+
+.project h3 {
+    margin-top: 0;
+}
+
+footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--accent);
+}
+
+@media (max-width: 700px) {
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero-art {
+        max-width: 300px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .experience {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+</style>
 </head>
+
 <body>
-    <h1>Mesut Akkas</h1>
-    <p>Physics Student | METU</p>
-    <p>My personal website is coming soon.</p>
+
+<div class="container">
+
+<nav>
+    <a class="logo" href="#">MA.</a>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+
+    <div>
+        <div class="eyebrow">
+            Physics · Optics · Research
+        </div>
+
+        <h1>Mesut<br>Akkaş.</h1>
+
+        <p class="subtitle">
+            Physics Student at METU
+        </p>
+
+        <p>
+            Exploring light, optical systems,
+            and the fundamental principles of nature.
+        </p>
+
+        <a href="#research" class="button">
+            Explore my work
+        </a>
+    </div>
+
+    <div class="hero-art">
+
+        <svg viewBox="0 0 300 300"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <g fill="none"
+               stroke="#758392"
+               stroke-width="0.9">
+
+                <ellipse cx="150" cy="150" rx="125" ry="48"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(15 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(30 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(45 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(60 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(75 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(90 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(105 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(120 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(135 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(150 150 150)"/>
+                <ellipse cx="150" cy="150" rx="125" ry="48" transform="rotate(165 150 150)"/>
+
+            </g>
+
+            <circle cx="150" cy="150" r="5"
+                    fill="#263448"/>
+
+        </svg>
+
+    </div>
+
+</header>
+
+<section id="about">
+
+    <h2>About me</h2>
+
+    <p>
+        I am a physics student at Middle East Technical
+        University (METU), with interests in optics,
+        optical system design, and scientific research.
+    </p>
+
+</section>
+
+<section id="education">
+
+    <h2>Education</h2>
+
+    <div class="experience">
+        <div>
+            <h3>Middle East Technical University</h3>
+            <p>B.Sc. in Physics</p>
+        </div>
+
+        <p class="date">Ongoing</p>
+    </div>
+
+</section>
+
+<section id="research">
+
+    <h2>Research & Experience</h2>
+
+    <div class="experience">
+
+        <div>
+            <h3>GÜNAM</h3>
+
+            <p>
+                Center for Solar Energy Research
+                and Applications
+            </p>
+
+            <strong>Student Researcher</strong>
+
+            <p>
+                Participated in research activities
+                focused on metallization.
+            </p>
+        </div>
+
+        <p class="date">Nov 2025 — Mar 2026</p>
+
+    </div>
+
+</section>
+
+<section id="projects">
+
+    <h2>Research Interests & Skills</h2>
+
+    <div class="projects">
+
+        <div class="project">
+            <h3>Optical Design</h3>
+            <p>
+                Optical systems and simulation
+                using Zemax OpticStudio.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>Python</h3>
+            <p>
+                Scientific programming,
+                numerical methods and visualization.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>Physics</h3>
+            <p>
+                Fundamental physics and
+                scientific research.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <h2>Get in touch</h2>
+
+    <p>
+        Open to research collaborations,
+        academic opportunities and internships.
+    </p>
+
+    <a href="https://github.com/mesutakkas"
+       target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+    </a>
+
+</section>
+
+<footer>
+    © 2026 Mesut Akkaş
+</footer>
+
+</div>
+
 </body>
 </html>
